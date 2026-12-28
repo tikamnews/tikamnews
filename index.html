@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>TIKAM NEWS NUSANTARA — Profil Media, Redaksi & Berita</title>
+  <meta name="description" content="TIKAM NEWS NUSANTARA — Profil Media, Legalitas, Susunan Redaksi, Mitra Biro Daerah, Box Redaksi, Disclaimer, dan Pedoman Pemberitaan Media Siber." />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #14161f;
+      --surface-2: #1c1f2b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --crimson: #c81e1e;
+      --gold: #d4af37;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(180deg, #161822 0%, #0b0c10 100%);
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand h1 { font-size: 1.38rem; letter-spacing: 0.06em; color: var(--gold); }
+    .brand p { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.04em; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    button:hover, .btn:hover { border-color: var(--gold); color: var(--gold); }
+    button.primary { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .ticker {
+      background: var(--crimson);
+      color: #fff;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    nav button.active { background: var(--gold); color: #0b0c10; border-color: var(--gold); }
+    main { max-width: 1200px; margin: 22px auto 60px; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card, .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card { margin-bottom: 0; display: flex; flex-direction: column; gap: 10px; }
+    .badge {
+      display: inline-block;
+      background: rgba(200, 30, 30, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(200, 30, 30, 0.45);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    h2 { color: var(--gold); margin-bottom: 10px; font-size: 1.22rem; }
+    h3 { font-size: 1.05rem; color: #fff; margin-bottom: 6px; }
+    p, li { color: #d1d5db; font-size: 0.93rem; }
+    ul { padding-left: 20px; margin-top: 6px; display: grid; gap: 6px; }
+    .card-footer { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    th, td { border: 1px solid rgba(212, 175, 55, 0.2); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--gold); }
+    .table-wrap { overflow-x: auto; }
+    .edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    label { font-size: 0.8rem; color: var(--gold); display: block; margin-bottom: 4px; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: #0b0c10;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: none;
+      z-index: 200;
+    }
+    .toast.show { display: block; }
+    .live-link-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .notice {
+      background: rgba(212, 175, 55, 0.12);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #fde68a;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <svg width="52" height="52" viewBox="0 0 100 100" aria-label="Logo TIKAM NEWS NUSANTARA">
+          <circle cx="50" cy="50" r="46" fill="#11131a" stroke="#d4af37" stroke-width="4"/>
+          <circle cx="50" cy="50" r="36" fill="#7f1d1d" stroke="#d4af37" stroke-width="2"/>
+          <text x="50" y="57" text-anchor="middle" fill="#f9fafb" font-size="25" font-weight="900">TIK</text>
+          <text x="50" y="84" text-anchor="middle" fill="#d4af37" font-size="9.5" font-weight="700">NEWS</text>
+        </svg>
+        <div>
+          <h1>TIKAM NEWS NUSANTARA</h1>
+          <p>PROFIL MEDIA, LEGALITAS, SUSUNAN REDAKSI &amp; KETENTUAN PUBLIKASI</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" onclick="openModal('writeModal')">+ Tulis Berita</button>
+        <button type="button" onclick="copyLiveLink()">Salin Link</button>
+        <button type="button" onclick="exportData()">Backup JSON</button>
+        <button type="button" onclick="document.getElementById('importFile').click()">Import JSON</button>
+        <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)" />
+      </div>
+    </div>
+    <div class="ticker">
+      <span id="tickerText">TIKAM NEWS NUSANTARA — Media Cetak &amp; Online (tikamnews.com)</span>
+      <span id="todayDate"></span>
+    </div>
+  </header>
+
+  <nav>
+    <button type="button" class="active" data-tab="berita" onclick="switchTab('berita', this)">Berita Utama</button>
+    <button type="button" data-tab="profil" onclick="switchTab('profil', this)">Profil &amp; Legalitas</button>
+    <button type="button" data-tab="redaksi" onclick="switchTab('redaksi', this)">Box &amp; Susunan Redaksi</button>
+    <button type="button" data-tab="pedoman" onclick="switchTab('pedoman', this)">Disclaimer &amp; Pedoman Siber</button>
+    <button type="button" data-tab="cetak" onclick="switchTab('cetak', this)">Edisi Cetak (e-Paper)</button>
+    <button type="button" data-tab="linkhub" onclick="switchTab('linkhub', this)">Kontak &amp; Link Hub</button>
+  </nav>
+
+  <main>
+    <div class="live-link-box">
+      <div>
+        <strong style="color:var(--gold);">Alamat Aktif Saat Ini:</strong>
+        <div id="liveOriginUrl" style="font-size:0.9rem;color:#fff;word-break:break-all;"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" onclick="copyLiveLink()">Salin Link</button>
+        <button type="button" onclick="shareOriginWA()">Share WA</button>
+      </div>
+    </div>
+
+    <section id="tab-berita" class="section active">
+      <div id="newsGrid" class="grid"></div>
+    </section>
+
+    <section id="tab-profil" class="section">
+      <div class="box">
+        <h2>1. Tentang Kami</h2>
+        <p><strong>Customer yang Terhormat,</strong></p>
+        <p style="margin-top:8px;">Adalah suatu kehormatan tersendiri bagi kami karena Anda bersedia meluangkan waktu untuk mengenal kami.</p>
+        <p style="margin-top:8px;"><strong>Tikamnews.com</strong> hadir pada September 2016 yang dikelola oleh kru Tikam News, menyajikan informasi dan berita terkini Kota Medan, Sumatera Utara, Indonesia. Kami hadir tidak hanya sekadar memberitakan informasi, promosi, dan hiburan, tetapi juga memenuhi Kode Etik Jurnalistik yang berlaku serta mengedepankan prinsip independensi.</p>
+        <p style="margin-top:8px;">Populasi masyarakat kelas menengah-bawah merupakan pangsa pasar yang sangat potensial untuk memasarkan produk pelanggan. Dengan mengusung warna dangdut sebagai menu utama, kami mampu menjadi jembatan untuk menjangkau mereka. Memilih media online sebagai media promosi juga memiliki keunggulan dibanding media lain—dengan jumlah pembaca terbesar melalui media sosial di Sumatera Utara, pesan promosi dapat langsung masuk ke benak pembaca.</p>
+        <p style="margin-top:8px;">Demikian disampaikan kepada pelanggan. Atas perhatian yang diberikan, kami ucapkan terima kasih.<br/><strong>Salam, TIKAM News (TIK NEWS)</strong></p>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <h2>2. Legalitas &amp; Badan Usaha</h2>
+          <ul>
+            <li><strong>Nama Badan:</strong> PT. TIKAM NUSANTARA BERSATU</li>
+            <li><strong>AHU:</strong> AHU-00488L67.AH.01.30.Tahun 2022</li>
+            <li><strong>NIB:</strong> 0603220017345</li>
+            <li><strong>Keterangan:</strong> Sarana Informasi dan Promosi</li>
+            <li><strong>Koperasi:</strong> Koperasi TIKAM NUSANTARA BERSATU (Medan, Sumatera Utara) — 014700/BH/M.KUKM.2/IX/2019</li>
+            <li><strong>CV:</strong> STAR-R COMMUNICATION, CV — PN Medan: 1767/CV/PEMD/2012</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h2>3. Layanan &amp; Bidang Usaha</h2>
+          <ul>
+            <li><strong>Utama:</strong> Jasa Periklan, Event, Penerbit</li>
+            <li><strong>MICE &amp; EO:</strong> Meeting, Incentive, Convention, and Exhibition (MICE), Advertising, Training, Outbound &amp; Event Organizer (Medan — Starrcomm Organizer, mendukung acara indoor maupun outdoor serta kerja sama pariwisata di Sumatera Utara)</li>
+            <li><strong>Layanan Lainnya:</strong> On Air Radio, Event Organizer, Training, Gathering, Outbound, Advertising, Crew Event / Production, Exhibition, Wedding, Trip Wisata</li>
+            <li><strong>Jenis Event:</strong> Pelatihan, Seminar, Peluncuran Produk, Promosi Produk, Konferensi, Ulang Tahun Perusahaan, Panggung Hiburan, Grebek Pasar, Gathering Perusahaan, Jalan Sehat</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-redaksi" class="section">
+      <div class="box">
+        <h2>4. Susunan Redaksi TIKAM NEWS NUSANTARA</h2>
+        <div class="grid" style="margin-top:12px;">
+          <div class="card">
+            <span class="badge">KUASA HUKUM</span>
+            <ul>
+              <li>Ahmad Suwandi Lubis, S.H</li>
+              <li>Andre Tarihoran, S.H</li>
+              <li>Agus Nasution, S.H</li>
+              <li>Abdillah Siregar, S.H</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="badge">PIMPINAN</span>
+            <p><strong>Pimpinan Umum:</strong><br/>Redhon Jakfar S. (tercantum juga sebagai Station Manager / Redhon Jakfar, S pada boks redaksi — cek ulang konsistensi)</p>
+            <p><strong>Pemimpin Redaksi:</strong><br/>Muhammad Lubis</p>
+            <p><strong>Penulis Ekonomi &amp; Bisnis:</strong><br/>Sunarji Harahap</p>
+          </div>
+          <div class="card">
+            <span class="badge">REDAKTUR</span>
+            <ul>
+              <li>Ziki Feriandi Sinaga (Redpel)</li>
+              <li>Indra Matondang</li>
+              <li>Jogi Sinaga, Ahma</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="badge">WARTAWAN</span>
+            <ul>
+              <li>Indera Beni</li>
+              <li>Fendi Sinaga</li>
+              <li>Najah Lubis</li>
+              <li>Kahirunnisa Siregar</li>
+              <li>Irwan Syah</li>
+              <li>Mustapa</li>
+              <li>Sugito</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Mitra Biro Daerah</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Wilayah / Biro</th><th>Personel / Keterangan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>DKI Jakarta / Jabodetabek</td><td>Isman Kurniawan</td></tr>
+              <tr><td>Jawa Barat</td><td>(belum terisi)</td></tr>
+              <tr><td>Sumatera Barat</td><td>Arpenci / Arpends (tertulis: Arpenci/Arpendi — cek ulang ejaan)</td></tr>
+              <tr><td>Aceh</td><td>(belum terisi)</td></tr>
+              <tr><td>Langkat</td><td>Choirotun Nisa Br Marpaung (Kabiro)</td></tr>
+              <tr><td>Biro Lanjutan (halaman redaksi)</td><td>Husnul Amri Harahap (Kabiro), Saipuddin Ginting, Suyanto, Suheri</td></tr>
+              <tr><td>Serdang Bedagai</td><td>Marulam D. Silaen</td></tr>
+              <tr><td>Karo</td><td>Rajab Tarigan (Kabiro)</td></tr>
+              <tr><td>Labuhan Batu Utara</td><td>Fayakun Nasyimsyah Hasibuan, SH (Kabiro), Sariyagusdi, Franscisco V Ginting Munthe, Badia Pardamean Hasibuan, Irfan Hasibuan</td></tr>
+              <tr><td>Humbang Hasundutan</td><td>Barita Tinambunan (Kabiro)</td></tr>
+              <tr><td>Ka Kordinator (Simalungun, Tanah Karo, Dairi, Tapanuli Utara, Toba, Samosir, Binjai, Langkat)</td><td>Fory Sinaga</td></tr>
+              <tr><td>Samosir</td><td>Daniel Pande Natanael, Elisten Lina, Waty Sinaga</td></tr>
+              <tr><td>Tanjung Balai</td><td>Putra Sitorus</td></tr>
+              <tr><td>Asahan</td><td>Maruli Harahap, Suhartoni (Kabiro), Muhammad Faisal</td></tr>
+              <tr><td>Provinsi Riau</td><td>Afrizal Nasution (Kabiro), Rini Bulan Irawati Sinaga</td></tr>
+              <tr><td>Rokan Hulu</td><td>Irwan Efendi Hasibuan</td></tr>
+              <tr><td>Bengkalis</td><td>Muhammad Nadli</td></tr>
+              <tr><td>Batam</td><td>Sepriati</td></tr>
+              <tr><td>Palembang</td><td>Juanda Regar Korwil</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>6. Box Redaksi &amp; Ketentuan Wartawan</h2>
+        <ul>
+          <li><strong>Penanggung Jawab:</strong> Station Manager (Redhon Jakfar, S.) &amp; Pemimpin Redaksi (Muhammad Lubis)</li>
+          <li><strong>Kontributor / Penulis:</strong> Sunarji Harahap (bidang ekonomi dan bisnis)</li>
+          <li><strong>Kelengkapan &amp; Verifikasi:</strong> Semua wartawan resmi wajib terdaftar dalam boks redaksi serta membawa identitas/kelengkapan tugas (kartu pers, surat tugas, surat penempatan, dan tanda pengenal). Narasumber diimbau bijak dan teliti memeriksa identitas petugas di lapangan.</li>
+          <li><strong>Etika &amp; Perlindungan:</strong> Wartawan dilarang menerima suap maupun terlibat tindak kriminal, serta memiliki hak tolak jawab sesuai ketentuan. Aktivitas pihak yang tidak tercantum atau melanggar hukum berada di luar tanggung jawab redaksi dan dapat dilaporkan kepada aparat penegak hukum.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-pedoman" class="section">
+      <div class="box">
+        <h2>7. Disclaimer Situs</h2>
+        <ul>
+          <li>Konten disediakan untuk informasi umum dengan upaya menjaga ketepatan, namun tidak disertai jaminan mutlak atas kelengkapan, akurasi, maupun ketersediaan berkelanjutan; pemanfaatannya menjadi tanggung jawab pembaca.</li>
+          <li>Pengelola tidak bertanggung jawab atas tidak tersampaikannya data/informasi (via e-mail, SMS, atau formulir daring), gangguan teknis, kegagalan pengiriman pesan, maupun isi situs eksternal yang tertaut.</li>
+          <li>Redaksi berhak memuat, tidak memuat, menyunting, menahan, atau menghapus data/informasi yang dikirim pembaca, serta tidak menjamin bebas dari keterlambatan pembaruan.</li>
+          <li>Materi berita/data bukan dasar rekomendasi perdagangan saham, transaksi keuangan, atau keputusan bisnis yang mengikat.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>8. Ringkasan Pedoman Pemberitaan Media Siber (Acuan Dewan Pers)</h2>
+        <ul>
+          <li><strong>Ruang Lingkup:</strong> Publikasi jurnalistik berbasis internet serta konten buatan pengguna (komentar, unggahan, artikel, audio/visual).</li>
+          <li><strong>Verifikasi &amp; Keberimbangan:</strong> Berita wajib diverifikasi—terutama yang berpotensi merugikan pihak lain—dengan pengecualian terbatas untuk kepentingan publik mendesak yang wajib ditindaklanjuti pemutakhiran.</li>
+          <li><strong>Konten Buatan Pengguna:</strong> Memerlukan aturan jelas, registrasi/login, larangan muatan melanggar hukum/SARA/diskriminasi, hak moderasi redaksi, serta mekanisme aduan dan koreksi maksimal 2×24 jam.</li>
+          <li><strong>Ralat, Koreksi, &amp; Hak Jawab:</strong> Mengikuti UU Pers dan pedoman Dewan Pers, wajib ditautkan serta dicantumkan waktunya; pengabaian hak jawab berpotensi sanksi pidana denda sesuai aturan.</li>
+          <li><strong>Pencabutan Berita:</strong> Tidak boleh dilakukan karena sensor pihak luar, kecuali alasan khusus yang ditetapkan Dewan Pers, disertai pengumuman dan alasan.</li>
+          <li><strong>Iklan, Hak Cipta, &amp; Sengketa:</strong> Iklan/advertorial wajib dibedakan tegas dari berita, hak cipta harus dihormati, pedoman wajib ditampilkan jelas, dan sengketa pelaksanaannya berada pada penilaian akhir Dewan Pers (acuan tanggal 3 Februari 2012).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-cetak" class="section">
+      <div class="box">
+        <h2>Arsip Edisi Cetak / e-Paper PDF</h2>
+        <div class="edit-grid">
+          <div><label>Judul Edisi</label><input id="epaperTitle" placeholder="Contoh: Edisi Desember 2026" /></div>
+          <div><label>Link PDF / Google Drive</label><input id="epaperUrl" placeholder="https://..." /></div>
+        </div>
+        <div style="margin-top:12px;"><button type="button" class="primary" onclick="addEpaper()">Simpan Edisi Cetak</button></div>
+      </div>
+      <div id="epaperGrid" class="grid"></div>
+    </section>
+
+    <section id="tab-linkhub" class="section">
+      <div class="box">
+        <h2>5. Alamat &amp; Kontak Redaksi</h2>
+        <ul>
+          <li><strong>Alamat Redaksi:</strong> Jalan Pembangunan, Medan Helvetia, Kota Medan, Sumatera Utara, Indonesia</li>
+          <li><strong>Telepon Redaksi:</strong> (belum tercantum)</li>
+          <li><strong>WA:</strong> (belum tercantum)</li>
+          <li><strong>Telepon Marketing:</strong> (belum tercantum)</li>
+          <li><strong>Email Redaksi:</strong> redaksi@tikamnews.com | tikamnews@gmail.com</li>
+          <li><strong>Website:</strong> <a href="https://tikamnews.com" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">tikamnews.com</a></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h2>Link Hub Media TIKAM NEWS NUSANTARA</h2>
+        <div id="linkHubList" class="grid" style="margin-top:14px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="writeModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Publikasikan Berita Baru</h3>
+        <button type="button" onclick="closeModal('writeModal')">Tutup</button>
+      </div>
+      <div style="display:grid;gap:12px;">
+        <div><label>Judul Berita</label><input id="n_title" placeholder="Masukkan judul berita..." /></div>
+        <div>
+          <label>Kategori</label>
+          <select id="n_cat">
+            <option>Berita Utama</option>
+            <option>Investigasi</option>
+            <option>Medan &amp; Sumut</option>
+            <option>Nasional</option>
+            <option>Ekonomi &amp; Bisnis</option>
+            <option>Hiburan</option>
+          </select>
+        </div>
+        <div><label>Penulis / Reporter</label><input id="n_author" placeholder="Nama wartawan / editor" /></div>
+        <div><label>Ringkasan / Lead</label><input id="n_summary" placeholder="Ringkasan singkat..." /></div>
+        <div><label>Isi Berita</label><textarea id="n_body" placeholder="Tulis isi berita lengkap..."></textarea></div>
+        <button type="button" class="primary" onclick="publishNews()">Terbitkan Berita</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="readModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="readTitle"></h3>
+        <button type="button" onclick="closeModal('readModal')">Tutup</button>
+      </div>
+      <p id="readMeta" style="color:var(--gold);font-size:0.85rem;margin-bottom:12px;"></p>
+      <p id="readBody" style="white-space:pre-line;color:var(--text);"></p>
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" onclick="shareWA()">Bagikan ke WhatsApp</button>
+        <button type="button" onclick="copyShareLink()">Salin Link Berita</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "tikam_news_nusantara_v1";
+    const memoryStore = {};
+    function safeGet(key) {
+      try { return window.localStorage.getItem(key); } catch { return memoryStore[key] || null; }
+    }
+    function safeSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch { memoryStore[key] = val; }
+    }
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    const defaultState = {
+      news: [
+        {
+          id: "tikam-nusantara-profil",
+          title: "TIKAM NEWS NUSANTARA — Profil Media, Legalitas & Susunan Redaksi",
+          category: "Berita Utama",
+          author: "Redaksi TIKAM NEWS",
+          summary: "Dikelola PT. TIKAM NUSANTARA BERSATU, menyajikan informasi dan berita terkini Kota Medan, Sumatera Utara & Nusantara.",
+          body: "Tikamnews.com hadir pada September 2016 menyajikan informasi, berita terkini, promosi, dan hiburan sesuai Kode Etik Jurnalistik serta prinsip independensi.\n\nGunakan tab Profil & Legalitas serta Box & Susunan Redaksi di atas untuk membaca rincian lengkap."
+        }
+      ],
+      epapers: [{ title: "Edisi Perdana TIKAM NEWS NUSANTARA", url: "https://tikamnews.com" }]
+    };
+
+    let state = loadState();
+    let activeArticle = null;
+
+    function getBaseUrl() {
+      return window.location.href.split("#")[0];
+    }
+
+    function loadState() {
+      try {
+        const raw = safeGet(STORAGE_KEY);
+        return raw ? Object.assign(cloneData(defaultState), JSON.parse(raw)) : cloneData(defaultState);
+      } catch {
+        return cloneData(defaultState);
+      }
+    }
+    function saveState() { safeSet(STORAGE_KEY, JSON.stringify(state)); }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderAll();
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function publishNews() {
+      const title = document.getElementById("n_title").value.trim();
+      const category = document.getElementById("n_cat").value;
+      const author = document.getElementById("n_author").value.trim() || "Redaksi TIKAM NEWS";
+      const summary = document.getElementById("n_summary").value.trim() || "Berita terbaru TIKAM NEWS NUSANTARA.";
+      const body = document.getElementById("n_body").value.trim();
+      if (!title || !body) return showToast("Judul dan isi berita wajib diisi.");
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      state.news.unshift({ id: (slug || "berita") + "-" + Date.now().toString().slice(-4), title, category, author, summary, body });
+      saveState();
+      closeModal("writeModal");
+      document.getElementById("n_title").value = "";
+      document.getElementById("n_summary").value = "";
+      document.getElementById("n_body").value = "";
+      renderNews();
+      showToast("Berita berhasil diterbitkan.");
+    }
+
+    function openArticle(id) {
+      const item = state.news.find(n => n.id === id);
+      if (!item) return;
+      activeArticle = item;
+      document.getElementById("readTitle").textContent = item.title;
+      document.getElementById("readMeta").textContent = `${item.category} • Oleh ${item.author}`;
+      document.getElementById("readBody").textContent = item.body;
+      openModal("readModal");
+    }
+
+    function getArticleUrl(item) {
+      return `${getBaseUrl()}#berita=${encodeURIComponent(item.id)}`;
+    }
+    function copyLiveLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(getBaseUrl()).catch(() => {});
+      }
+      showToast("Link disalin.");
+    }
+    function shareOriginWA() {
+      window.open(`https://wa.me/?text=${encodeURIComponent("TIKAM NEWS NUSANTARA\n" + getBaseUrl())}`, "_blank");
+    }
+    function shareWA() {
+      if (!activeArticle) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(activeArticle.title + "\nBaca di TIKAM NEWS NUSANTARA: " + getArticleUrl(activeArticle))}`, "_blank");
+    }
+    function copyShareLink() {
+      if (!activeArticle) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(getArticleUrl(activeArticle)).catch(() => {});
+      }
+      showToast("Link berita disalin.");
+    }
+
+    function addEpaper() {
+      const title = document.getElementById("epaperTitle").value.trim();
+      const url = document.getElementById("epaperUrl").value.trim();
+      if (!title || !url) return showToast("Isi judul dan link PDF.");
+      state.epapers.unshift({ title, url });
+      saveState();
+      document.getElementById("epaperTitle").value = "";
+      document.getElementById("epaperUrl").value = "";
+      renderEpapers();
+      showToast("Edisi cetak disimpan.");
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tikam-news-nusantara-backup.json";
+      a.click();
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { state = JSON.parse(reader.result); saveState(); renderAll(); showToast("Backup berhasil diimpor."); }
+        catch { showToast("File JSON tidak valid."); }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderNews() {
+      document.getElementById("newsGrid").innerHTML = state.news.map(n => `
+        <article class="card">
+          <span class="badge">${n.category}</span>
+          <h3>${n.title}</h3>
+          <p>${n.summary}</p>
+          <small style="color:var(--gold);">Penulis: ${n.author}</small>
+          <div class="card-footer">
+            <button type="button" class="primary" onclick="openArticle('${n.id}')">Baca Lengkap</button>
+            <button type="button" onclick="copyArticleById('${n.id}')">Salin Link</button>
+          </div>
+        </article>
+      `).join("");
+    }
+    function copyArticleById(id) {
+      const item = state.news.find(n => n.id === id);
+      if (!item) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(getArticleUrl(item)).catch(() => {});
+      }
+      showToast("Link berita disalin.");
+    }
+    function renderEpapers() {
+      document.getElementById("epaperGrid").innerHTML = state.epapers.map(ep => `
+        <div class="card">
+          <span class="badge">E-PAPER</span>
+          <h3>${ep.title}</h3>
+          <p style="word-break:break-all;">${ep.url}</p>
+          <div class="card-footer"><a class="btn" href="${ep.url}" target="_blank" rel="noopener noreferrer">Buka Edisi PDF</a></div>
+        </div>
+      `).join("");
+    }
+    function renderLinkHub() {
+      const base = getBaseUrl();
+      document.getElementById("liveOriginUrl").textContent = base;
+      const links = [
+        ["Website", "https://tikamnews.com"],
+        ["Alamat Aktif Saat Ini", base],
+        ["Email Redaksi", "mailto:redaksi@tikamnews.com"],
+        ["Email Alternatif", "mailto:tikamnews@gmail.com"]
+      ];
+      document.getElementById("linkHubList").innerHTML = links.map(([label, url]) => `
+        <div class="card">
+          <h3>${label}</h3>
+          <p style="word-break:break-all;">${url}</p>
+          <div class="card-footer">
+            <a class="btn" href="${url}" target="_blank" rel="noopener noreferrer">Buka Link</a>
+            <button type="button" onclick="copyRaw('${url.replace(/'/g, "\'")}')">Salin</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function copyRaw(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      showToast("Link disalin.");
+    }
+    function renderAll() { renderNews(); renderEpapers(); renderLinkHub(); }
+
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("id-ID", {
+      weekday: "long", year: "numeric", month: "long", day: "numeric"
+    });
+    renderAll();
+
+    const hash = window.location.hash || "";
+    if (hash.startsWith("#berita=")) {
+      const id = decodeURIComponent(hash.replace("#berita=", ""));
+      openArticle(id);
+    }
+  </script>
+</body>
+</html>
